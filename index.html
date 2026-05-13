@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Briefing de Projeto, Landing Page Dr. Issac Penafort, Selectus">
+<title>Briefing de Projeto · Dr. Issac Penafort · Selectus</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Paleta Dr. Issac, inspirada no Instagram */
+    --verde-sage: #4A7A6A;
+    --verde-marca: #5C8C7C;
+    --verde-profundo: #2A4A3F;
+    --verde-claro: #A8C9B8;
+    --verde-suave: #DCE9E2;
+    --azul-nuvem: #E8F0F2;
+    --branco-quente: #F8FBFA;
+    --branco-papel: #FDFDFB;
+    --dourado: #B89262;
+    --dourado-claro: #D4B68A;
+    --preto-suave: #1F2A26;
+    --cinza-texto: #5A6B66;
+    --cinza-linha: #DDE6E2;
+    --cinza-medio: #889994;
+    --vermelho-discreto: #A85450;
+
+    /* Tipografia */
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Manrope', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --max-w: 1280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--branco-quente);
+    color: var(--preto-suave);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Textura sutil de céu */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(74, 122, 106, 0.04) 0%, transparent 55%),
+      radial-gradient(circle at 85% 75%, rgba(184, 146, 98, 0.025) 0%, transparent 55%),
+      radial-gradient(circle at 50% 50%, rgba(168, 201, 184, 0.02) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* ============ TOP BAR FIXA ============ */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(248, 251, 250, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--cinza-linha);
+  }
+
+  .topbar-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--verde-sage);
+    color: var(--branco-papel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 10px rgba(74, 122, 106, 0.25);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-text .selectus {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--verde-profundo);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-text .sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cinza-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-top: 2px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .progress-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cinza-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  .progress-bar-mini {
+    width: 120px;
+    height: 4px;
+    background: var(--cinza-linha);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-mini-fill {
+    height: 100%;
+    background: var(--verde-sage);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 2px;
+  }
+
+  .btn {
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--verde-sage);
+    color: var(--branco-papel);
+  }
+
+  .btn-primary:hover {
+    background: var(--verde-profundo);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(74, 122, 106, 0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--verde-profundo);
+    border: 1px solid var(--cinza-linha);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--verde-sage);
+    color: var(--verde-sage);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 160px 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--verde-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--verde-sage);
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--verde-profundo);
+    margin-bottom: 36px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--verde-sage);
+  }
+
+  .hero-lead {
+    font-size: 19px;
+    color: var(--cinza-texto);
+    max-width: 680px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .hero-meta {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--cinza-linha);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+  }
+
+  .hero-meta-item .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cinza-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 8px;
+  }
+
+  .hero-meta-item .value {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+    line-height: 1.3;
+  }
+
+  /* ============ INTRO BLOCK ============ */
+  .intro-section {
+    padding: 0 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro-block {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--verde-suave);
+    border-left: 3px solid var(--verde-sage);
+    padding: 40px 48px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .intro-block h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .intro-block p {
+    color: var(--cinza-texto);
+    margin-bottom: 14px;
+    font-size: 15.5px;
+  }
+
+  .intro-block p:last-child { margin-bottom: 0; }
+
+  .intro-block strong {
+    color: var(--verde-profundo);
+    font-weight: 600;
+  }
+
+  /* ============ LAYOUT 2 COLUNAS ============ */
+  .main-layout {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px 120px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ NAV LATERAL ============ */
+  .side-nav {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    padding-right: 12px;
+  }
+
+  .side-nav-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cinza-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    margin-bottom: 20px;
+    padding-left: 18px;
+  }
+
+  .nav-item {
+    display: block;
+    padding: 11px 18px;
+    border-left: 2px solid var(--cinza-linha);
+    color: var(--cinza-texto);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    border-left-color: var(--verde-sage);
+    color: var(--verde-profundo);
+    background: rgba(168, 201, 184, 0.15);
+  }
+
+  .nav-item.active {
+    border-left-color: var(--verde-sage);
+    color: var(--verde-profundo);
+    font-weight: 600;
+    background: rgba(168, 201, 184, 0.2);
+  }
+
+  .nav-item-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cinza-medio);
+    margin-right: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-item.active .nav-item-num,
+  .nav-item:hover .nav-item-num {
+    color: var(--verde-sage);
+  }
+
+  .nav-item-check {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--verde-sage);
+    color: white;
+    font-size: 9px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-item.complete .nav-item-check { display: flex; }
+
+  /* ============ CONTEÚDO ============ */
+  .content {
+    min-width: 0;
+  }
+
+  .section-card {
+    background: var(--branco-papel);
+    border: 1px solid var(--cinza-linha);
+    border-radius: 12px;
+    padding: 56px 56px 48px;
+    margin-bottom: 32px;
+    scroll-margin-top: 110px;
+    box-shadow: 0 1px 0 rgba(74, 122, 106, 0.03);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--cinza-linha);
+  }
+
+  .section-num {
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--verde-sage);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-feature-settings: 'lnum';
+  }
+
+  .section-meta {
+    flex: 1;
+    padding-top: 8px;
+  }
+
+  .section-meta .kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cinza-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+  }
+
+  .section-card h2 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .section-intro {
+    color: var(--cinza-texto);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ============ PERGUNTA ============ */
+  .question {
+    margin-bottom: 36px;
+  }
+
+  .question:last-child { margin-bottom: 0; }
+
+  .question-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .question-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--verde-sage);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    min-width: 32px;
+  }
+
+  .question-label {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  .question-why {
+    font-size: 13px;
+    color: var(--cinza-medio);
+    margin: 6px 0 14px 46px;
+    line-height: 1.55;
+    font-style: italic;
+    border-left: 2px solid var(--verde-claro);
+    padding-left: 12px;
+  }
+
+  .question textarea {
+    width: 100%;
+    margin-left: 46px;
+    width: calc(100% - 46px);
+    padding: 16px 18px;
+    border: 1px solid var(--cinza-linha);
+    border-radius: 8px;
+    font-family: var(--body);
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--preto-suave);
+    background: var(--branco-quente);
+    resize: vertical;
+    min-height: 90px;
+    transition: all 0.2s ease;
+  }
+
+  .question textarea:focus {
+    outline: none;
+    border-color: var(--verde-sage);
+    background: var(--branco-papel);
+    box-shadow: 0 0 0 3px rgba(74, 122, 106, 0.1);
+  }
+
+  .question textarea::placeholder {
+    color: var(--cinza-medio);
+    font-style: italic;
+  }
+
+  /* ============ BOTÃO EXPORTAR FLUTUANTE ============ */
+  .export-fab {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 90;
+    background: var(--verde-profundo);
+    color: var(--branco-papel);
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(42, 74, 63, 0.35);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .export-fab:hover {
+    background: var(--verde-sage);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(42, 74, 63, 0.4);
+  }
+
+  .export-fab svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ============ FOOTER ============ */
+  .site-footer {
+    background: var(--verde-profundo);
+    color: var(--branco-quente);
+    padding: 80px 32px 56px;
+    position: relative;
+    z-index: 1;
+    margin-top: 80px;
+  }
+
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 64px;
+  }
+
+  .footer-main h4 {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: var(--branco-papel);
+  }
+
+  .footer-main h4 em {
+    font-style: italic;
+    color: var(--verde-claro);
+  }
+
+  .footer-main p {
+    color: rgba(248, 251, 250, 0.7);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .footer-meta {
+    text-align: right;
+  }
+
+  .footer-meta .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(248, 251, 250, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .footer-meta .value {
+    font-family: var(--display);
+    font-size: 17px;
+    color: var(--branco-papel);
+    margin-bottom: 18px;
+  }
+
+  .footer-bottom {
+    max-width: var(--max-w);
+    margin: 56px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(248, 251, 250, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(248, 251, 250, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: var(--verde-profundo);
+    color: var(--branco-papel);
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 12px 32px rgba(42, 74, 63, 0.35);
+    transition: transform 0.4s ease;
+    z-index: 200;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    .main-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 0 20px 80px;
+    }
+    .side-nav {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+      margin-bottom: 16px;
+    }
+    .section-card {
+      padding: 36px 28px 32px;
+    }
+    .section-head {
+      gap: 16px;
+    }
+    .section-num {
+      font-size: 48px;
+    }
+    .section-card h2 {
+      font-size: 26px;
+    }
+    .hero {
+      padding: 130px 20px 56px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 9vw, 52px);
+    }
+    .intro-section {
+      padding: 0 20px 56px;
+    }
+    .intro-block {
+      padding: 28px 24px;
+    }
+    .topbar-inner {
+      padding: 14px 20px;
+    }
+    .progress-mini { display: none; }
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .footer-meta {
+      text-align: left;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .question textarea {
+      margin-left: 0;
+      width: 100%;
+    }
+    .question-why {
+      margin-left: 0;
+    }
+    .question-head {
+      flex-wrap: wrap;
+    }
+    .export-fab {
+      right: 16px;
+      bottom: 16px;
+      padding: 14px 22px;
+      font-size: 13px;
+    }
+    .topbar-actions .btn-ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-text">
+        <span class="selectus">Selectus</span>
+        <span class="sub">Briefing · Dr. Issac Penafort</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="progress-mini">
+        <span id="progressLabel">0 de 0</span>
+        <div class="progress-bar-mini"><div class="progress-bar-mini-fill" id="progressFill"></div></div>
+      </div>
+      <button class="btn btn-ghost" onclick="resetAll()">Limpar</button>
+      <button class="btn btn-primary" onclick="exportMarkdown()">Exportar</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Briefing de Projeto · Landing Page</div>
+    <h1>Antes de cuidar da página, queremos <em>entender</em> a sua prática.</h1>
+    <p class="hero-lead">
+      Este briefing existe para que a Selectus possa construir uma página que represente o seu trabalho com a mesma profundidade com que você conduz uma consulta. Cada resposta aqui é uma peça que vai orientar o posicionamento, o tom e a estrutura da landing page que vamos desenvolver juntos.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="label">Cliente</div>
+        <div class="value">Dr. Issac Penafort</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Projeto</div>
+        <div class="value">Landing Page de Captação</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Tempo estimado</div>
+        <div class="value">45 a 60 minutos</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Salvamento</div>
+        <div class="value">Automático no navegador</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro-section">
+  <div class="intro-block">
+    <h3>Como usar este briefing</h3>
+    <p>
+      O briefing está dividido em <strong>10 seções curtas</strong>. Não precisa preencher tudo de uma vez, suas respostas ficam salvas automaticamente neste navegador. Você pode fechar a página e voltar quando quiser.
+    </p>
+    <p>
+      Responda com <strong>naturalidade, como se estivesse conversando com a equipe Selectus em uma reunião</strong>. Não se preocupe com formatação, ortografia ou comprimento ideal. Quanto mais real e específico, mais útil para o projeto.
+    </p>
+    <p>
+      Quando terminar, clique em <strong>Exportar</strong> no canto superior direito. Um arquivo de texto com todas as respostas será baixado para o seu computador, basta nos enviar pelo WhatsApp.
+    </p>
+  </div>
+</section>
+
+<main class="main-layout">
+  <aside class="side-nav" id="sideNav"></aside>
+  <div class="content" id="content"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <h4>Construído para refletir <em>quem você é</em>.</h4>
+      <p>
+        Cada landing page que entregamos nasce de um diagnóstico profundo. Não escrevemos uma linha de copy antes de entender com clareza o paciente ideal, o estágio de consciência do mercado e o que torna o atendimento do profissional verdadeiramente único.
+      </p>
+    </div>
+    <div class="footer-meta">
+      <div class="label">Contato Selectus</div>
+      <div class="value">contato@selectus.com.br</div>
+      <div class="label">WhatsApp</div>
+      <div class="value">Equipe responsável pelo projeto</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Selectus · Parceiro de Crescimento Operacional</span>
+    <span>Briefing v1.0 · 2026</span>
+  </div>
+</footer>
+
+<button class="export-fab" onclick="exportMarkdown()" title="Exportar respostas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </svg>
+  Exportar Briefing
+</button>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DADOS DAS SEÇÕES ============
+const SECTIONS = [
+  {
+    id: 'sobre-voce',
+    title: 'Sobre o Dr. Issac',
+    kicker: 'Quem está por trás do atendimento',
+    intro: 'A landing page precisa transmitir confiança antes do primeiro clique de agendamento. Para isso, queremos te conhecer como médico e como pessoa, não apenas seu currículo.',
+    questions: [
+      { id: '1.1', label: 'Conte sua trajetória até a psiquiatria, em poucas linhas.', why: 'Não precisa ser currículo formal, queremos saber a história real, formação, onde se especializou, há quanto tempo atua.' },
+      { id: '1.2', label: 'O que te levou a escolher psiquiatria como especialidade?', why: 'A motivação pessoal é uma das ferramentas mais poderosas de copy. Pacientes confiam em médicos que têm propósito claro.' },
+      { id: '1.3', label: 'Existe alguma área de atuação ou linha de pensamento dentro da psiquiatria que define o seu trabalho?', why: 'Psiquiatria humanizada? Psiquiatria integrativa? Foco em medicação racional? Trabalho conjunto com terapia? Isso vira posicionamento.' },
+      { id: '1.4', label: 'Como você descreveria a sua filosofia de atendimento em uma frase?', why: 'Vamos buscar a essência. Algo que um paciente, depois de uma consulta, sairia falando sobre você.' },
+      { id: '1.5', label: 'Você tem títulos, certificações ou participações que reforçam autoridade?', why: 'Associação Brasileira de Psiquiatria, residência, fellow, congressos, publicações, hospitais. Tudo conta para a seção de autoridade.' }
+    ]
+  },
+  {
+    id: 'atendimento',
+    title: 'Atendimento e modalidades',
+    kicker: 'Como funciona na prática',
+    intro: 'Antes de falar com o paciente sobre transformação, ele precisa entender com clareza como o atendimento acontece. Quanto mais concreto, mais ele se sente seguro para dar o próximo passo.',
+    questions: [
+      { id: '2.1', label: 'Quais modalidades de atendimento você oferece e qual é a principal?', why: 'Online, presencial em Manaus, ou ambas? Existe alguma combinação preferida (ex: primeira consulta presencial, retornos online)?' },
+      { id: '2.2', label: 'Em quais plataformas/ambientes você atende?', why: 'Se online, qual ferramenta? Se presencial, onde fica o consultório? Endereço, bairro, características do espaço.' },
+      { id: '2.3', label: 'Quanto tempo dura a primeira consulta e os retornos?', why: 'Pacientes ansiosos sobre psiquiatria geralmente subestimam ou superestimam isso. Clareza reduz a barreira de agendamento.' },
+      { id: '2.4', label: 'Qual a faixa etária e perfil dos pacientes que você atende? Existe alguém que você NÃO atende?', why: 'Crianças, adolescentes, adultos, idosos? Casos graves, casos leves, urgências? Definir o "para quem é" também é definir o "para quem NÃO é".' },
+      { id: '2.5', label: 'Quais condições/transtornos você mais atende ou tem mais experiência?', why: 'Depressão, ansiedade, TDAH, transtornos de humor, transtornos alimentares, dependências, insônia. A página vai destacar suas especialidades.' },
+      { id: '2.6', label: 'Existe alguma rotina de acompanhamento entre consultas?', why: 'WhatsApp para emergências? Contato com a equipe? Rotinas de check-in? Diferenciais operacionais que ninguém comunica.' }
+    ]
+  },
+  {
+    id: 'paciente-ideal',
+    title: 'O paciente ideal',
+    kicker: 'Quem chega até você',
+    intro: 'Toda a copy da página será calibrada para falar diretamente com esse perfil. Quanto mais nítido o paciente real for descrito, mais a página vai ressoar com quem importa.',
+    questions: [
+      { id: '3.1', label: 'Descreva o paciente que mais aparece no seu consultório: idade, ocupação, estado emocional ao chegar.', why: 'Imagine três pacientes recentes que se repetem em perfil. Quem são? O que estão sentindo quando marcam?' },
+      { id: '3.2', label: 'Quais são as 3 queixas mais comuns que você ouve na primeira consulta?', why: 'As palavras exatas que os pacientes usam, "não consigo dormir", "estou sempre cansado", "minha cabeça não para". É essa linguagem que vai parar na headline.' },
+      { id: '3.3', label: 'O que esse paciente geralmente já tentou antes de procurar você?', why: 'Terapia? Outro psiquiatra? Automedicação? Tentou se virar sozinho? O caminho até você é onde a empatia da copy é construída.' },
+      { id: '3.4', label: 'Qual é a maior dúvida, medo ou resistência que ele traz?', why: '"Vou virar zumbi com remédio?", "Vou ficar dependente?", "Vão me julgar?" As objeções precisam ser quebradas antes de aparecer.' },
+      { id: '3.5', label: 'O que esse paciente realmente quer no fundo, além de "se sentir melhor"?', why: 'Voltar a curtir os filhos? Não ter mais medo de sair de casa? Trabalhar sem crise de pânico? Conseguir dormir? O resultado emocional final.' },
+      { id: '3.6', label: 'Existe alguma característica específica do paciente de Manaus que difere de outros lugares?', why: 'Cultura local, estigma regional, acesso à saúde mental na região, comportamento de busca por psiquiatra. Pode ser estratégico.' }
+    ]
+  },
+  {
+    id: 'metodo',
+    title: 'Método e diferencial clínico',
+    kicker: 'O que torna seu atendimento único',
+    intro: 'O mercado de psiquiatria está em estágio de sofisticação 2 a 3 (Schwartz), o que significa que precisamos introduzir um mecanismo claro de diferenciação. Aqui você nos ajuda a encontrá-lo.',
+    questions: [
+      { id: '4.1', label: 'Como você conduz uma primeira consulta? Quais são os passos?', why: 'Pacientes assustados querem prever o que vai acontecer. Descrever o processo concreto reduz ansiedade e aumenta conversão.' },
+      { id: '4.2', label: 'Como você decide quando medicar e quando não medicar?', why: 'Essa é uma das maiores ansiedades do paciente moderno. A forma como você responde isso é, em si, um diferencial.' },
+      { id: '4.3', label: 'Se eu comparasse 10 psiquiatras de Manaus lado a lado, o que faria você se destacar?', why: 'Pode ser método, escuta, tempo de consulta, integração com outros profissionais, abordagem específica. O mecanismo único.' },
+      { id: '4.4', label: 'Existe algum método/abordagem própria, ou que você combina de forma particular?', why: 'Psicofarmacologia + escuta ativa? TCC + medicação? Abordagem integrativa? Mesmo combinações comuns podem virar nome próprio na página.' },
+      { id: '4.5', label: 'Como você define que um tratamento está dando certo?', why: 'Define o "antes e depois" da transformação que a página vai prometer e provar. Resultados clínicos? Qualidade de vida? Autonomia do paciente?' }
+    ]
+  },
+  {
+    id: 'resultados',
+    title: 'Transformação e resultados',
+    kicker: 'Provas do que você entrega',
+    intro: 'Em saúde mental, provas precisam ser construídas com sensibilidade. Mas elas existem, e fazem toda diferença. Vamos mapear o que temos hoje e o que pode ser construído.',
+    questions: [
+      { id: '5.1', label: 'Você consegue compartilhar 2 ou 3 histórias reais de pacientes (sem nome) que representam bem o tipo de transformação que entrega?', why: 'Antes/depois, sem identificação. São essas histórias que serão adaptadas para depoimentos anônimos na página.' },
+      { id: '5.2', label: 'Você tem depoimentos escritos, em vídeo ou avaliações públicas (Google, Doctoralia, redes sociais)?', why: 'Se existir, vamos usar. Se não, vamos estruturar uma forma ética de captar com pacientes que se sintam confortáveis.' },
+      { id: '5.3', label: 'Em média, em quanto tempo o paciente começa a sentir resultado?', why: 'Expectativa realista reduz frustração e aumenta confiança. "Resultados em 2 semanas" é diferente de "resultados em 2 meses".' },
+      { id: '5.4', label: 'Você tem algum número que possa ser comunicado? (anos de atuação, pacientes atendidos, taxa de melhora, especializações)', why: 'Números concretos disparam autoridade. Mesmo dados aproximados ajudam a sustentar a credibilidade visualmente.' }
+    ]
+  },
+  {
+    id: 'objecoes',
+    title: 'Quebra de objeções',
+    kicker: 'Os medos que travam o agendamento',
+    intro: 'Cada objeção não quebrada é um paciente que não marca consulta. Aqui mapeamos os medos reais para que a página os neutralize antes que apareçam.',
+    questions: [
+      { id: '6.1', label: '"Vou ficar dependente do remédio." Como você responde a isso na vida real?', why: 'É o medo nº 1 da psiquiatria. A resposta que você dá em consulta é a mesma que vai aparecer adaptada na página.' },
+      { id: '6.2', label: '"Psiquiatra é caro." O que você pensa sobre isso e como contextualiza o investimento?', why: 'Custo do não-tratamento, ROI emocional e funcional, comparação com outros gastos. Vamos transformar custo em investimento.' },
+      { id: '6.3', label: '"Psiquiatra é só para casos graves, eu não preciso." Como você quebra esse mito?', why: 'Talvez o maior estigma da especialidade. Como reposicionar a psiquiatria como cuidado contínuo de saúde mental.' },
+      { id: '6.4', label: '"Eu já faço terapia, preciso de psiquiatra também?" Qual a sua resposta?', why: 'Mercado confuso sobre a diferença. Quem chega na sua página precisa entender com clareza onde você se encaixa.' },
+      { id: '6.5', label: 'Existe alguma outra objeção que você ouve com frequência e que precisa ser tratada na página?', why: '"E se as pessoas descobrirem?", "Vão me julgar no trabalho?", "Tenho medo de tomar remédio". Liste todas que vier à mente.' }
+    ]
+  },
+  {
+    id: 'investimento',
+    title: 'Investimento e logística',
+    kicker: 'Como funciona financeiramente',
+    intro: 'Transparência sobre valores e condições reduz ansiedade. Definimos juntos o que vai e o que não vai aparecer publicamente na página.',
+    questions: [
+      { id: '7.1', label: 'Qual o valor da primeira consulta e dos retornos?', why: 'Vamos definir juntos se entra na página ou não. Algumas estratégias funcionam melhor sem preço visível, outras com.' },
+      { id: '7.2', label: 'Você atende convênios ou trabalha exclusivamente como particular?', why: 'Isso muda completamente o tipo de paciente que chega e a forma como a página fala com ele.' },
+      { id: '7.3', label: 'Quais formas de pagamento você aceita?', why: 'PIX, cartão, dinheiro, parcelamento? Quanto mais opções, menor o atrito.' },
+      { id: '7.4', label: 'Como funciona a política de remarcação, cancelamento e faltas?', why: 'Definir regras claras evita ruído e mostra profissionalismo. Pode virar texto de FAQ ou seção institucional.' },
+      { id: '7.5', label: 'Existe alguma facilitação para pacientes em situação específica? (estudantes, idosos, primeira consulta com desconto)', why: 'Se existe, pode ser um argumento de empatia. Se não existe, sem problema, só queremos saber.' }
+    ]
+  },
+  {
+    id: 'mercado',
+    title: 'Mercado e posicionamento',
+    kicker: 'O contexto competitivo',
+    intro: 'Sem entender o mercado, qualquer copy vira genérica. Aqui mapeamos a vizinhança competitiva para garantir que você se destaque de forma estratégica.',
+    questions: [
+      { id: '8.1', label: 'Quais são os 2 ou 3 psiquiatras (ou clínicas) mais conhecidos em Manaus, na sua percepção?', why: 'Não para copiar, mas para nos diferenciar. Podem ser inclusive referências que você admira.' },
+      { id: '8.2', label: 'O que esses concorrentes fazem que VOCÊ NÃO QUER fazer?', why: 'Tom corporativo? Falta de humanização? Atendimento curto? Aqui é onde o posicionamento real começa a se desenhar.' },
+      { id: '8.3', label: 'Existe algo que você faz e nenhum outro psiquiatra que você conhece faz?', why: 'Pode ser pequeno. Mesmo um detalhe operacional. É aqui que nasce o mecanismo único do Schwartz.' }
+    ]
+  },
+  {
+    id: 'objetivos',
+    title: 'Objetivos da página',
+    kicker: 'O que essa landing precisa entregar',
+    intro: 'Uma página, um objetivo principal. Aqui você nos diz exatamente qual é a ação que importa.',
+    questions: [
+      { id: '9.1', label: 'Qual é a ação principal que você quer que o visitante tome na página?', why: 'Agendar pelo WhatsApp? Preencher formulário? Ligar? Receber um material? Só pode haver UM objetivo principal.' },
+      { id: '9.2', label: 'De onde virá o tráfego principal? (anúncios pagos, Instagram orgânico, indicação, Google)', why: 'Tráfego pago e orgânico exigem estruturas diferentes de página. Isso muda o Hero, a velocidade do argumento e o tom.' },
+      { id: '9.3', label: 'Quantos novos pacientes por mês você gostaria de captar via essa página?', why: 'Definir meta real ajuda a calibrar a infraestrutura de conversão. Não precisa ser exato, uma faixa já basta.' },
+      { id: '9.4', label: 'O que aconteceria se essa página performasse muito acima do esperado? Você tem agenda?', why: 'Capacidade de atendimento define a estratégia. Não adianta lotar a entrada se a saída não dá conta.' }
+    ]
+  },
+  {
+    id: 'materiais',
+    title: 'Materiais e ativos',
+    kicker: 'O que já temos disponível',
+    intro: 'Inventário rápido do que existe hoje. O que faltar, a gente resolve juntos, mas precisamos saber o ponto de partida.',
+    questions: [
+      { id: '10.1', label: 'Você tem logo, identidade visual ou paleta de cores já definida?', why: 'Vimos a identidade verde-água no seu Instagram. Existe arquivo oficial dela ou foi criada de forma orgânica?' },
+      { id: '10.2', label: 'Você tem fotos profissionais suas? (consultório, retratos, atendimento)', why: 'Fotos genéricas de banco de imagem matam a humanização. Se não tiver, sugerimos um ensaio rápido antes do lançamento.' },
+      { id: '10.3', label: 'Você tem vídeos seus, falando para câmera ou explicando algo?', why: 'Mesmo vídeos curtos de stories servem como base para um vídeo de apresentação na página.' },
+      { id: '10.4', label: 'Você tem site atual? Se sim, qual o endereço e o que funciona/não funciona nele?', why: 'Vamos analisar o que está dando certo e o que precisa ser repensado. Nem sempre é começar do zero.' },
+      { id: '10.5', label: 'Você tem sistema de agendamento online ou agenda só via WhatsApp/secretária?', why: 'Define se a página vai integrar com algo (Doctoralia, Iclinic, agenda Google) ou se o CTA vai ser direto para WhatsApp.' }
+    ]
+  }
+];
+
+// ============ STATE ============
+const STORAGE_KEY = 'briefing_issac_v1';
+let answers = {};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) answers = JSON.parse(raw);
+  } catch(e) {
+    answers = {};
+  }
+}
+
+function saveAnswer(qid, value) {
+  answers[qid] = value;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+  } catch(e) {}
+  updateProgress();
+}
+
+function totalQuestions() {
+  return SECTIONS.reduce((sum, s) => sum + s.questions.length, 0);
+}
+
+function answeredQuestions() {
+  return Object.values(answers).filter(v => v && v.trim().length > 0).length;
+}
+
+function sectionCompletion(section) {
+  const total = section.questions.length;
+  const filled = section.questions.filter(q => answers[q.id] && answers[q.id].trim().length > 0).length;
+  return { filled, total, complete: filled === total };
+}
+
+function updateProgress() {
+  const total = totalQuestions();
+  const filled = answeredQuestions();
+  const pct = total > 0 ? (filled / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = filled + ' de ' + total;
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const sid = item.dataset.sectionId;
+    const section = SECTIONS.find(s => s.id === sid);
+    if (!section) return;
+    const { complete } = sectionCompletion(section);
+    item.classList.toggle('complete', complete);
+  });
+}
+
+// ============ RENDER ============
+function renderNav() {
+  const nav = document.getElementById('sideNav');
+  let html = '<div class="side-nav-title">Seções</div>';
+  SECTIONS.forEach((s, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    html += `
+      <a href="#${s.id}" class="nav-item" data-section-id="${s.id}">
+        <span class="nav-item-num">${num}</span>
+        ${s.title}
+        <span class="nav-item-check">✓</span>
+      </a>
+    `;
+  });
+  nav.innerHTML = html;
+}
+
+function renderContent() {
+  const content = document.getElementById('content');
+  let html = '';
+  SECTIONS.forEach((s, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    html += `<article class="section-card" id="${s.id}">`;
+    html += `
+      <div class="section-head">
+        <div class="section-num">${num}</div>
+        <div class="section-meta">
+          <div class="kicker">${s.kicker}</div>
+          <h2>${s.title}</h2>
+        </div>
+      </div>
+      <p class="section-intro">${s.intro}</p>
+    `;
+    s.questions.forEach(q => {
+      const value = answers[q.id] || '';
+      html += `
+        <div class="question">
+          <div class="question-head">
+            <span class="question-id">${q.id}</span>
+            <label class="question-label" for="q-${q.id}">${q.label}</label>
+          </div>
+          ${q.why ? `<div class="question-why">${q.why}</div>` : ''}
+          <textarea
+            id="q-${q.id}"
+            rows="4"
+            placeholder="Responda com naturalidade..."
+            oninput="saveAnswer('${q.id}', this.value)"
+          >${escapeHtml(value)}</textarea>
+        </div>
+      `;
+    });
+    html += '</article>';
+  });
+  content.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderAll() {
+  renderNav();
+  renderContent();
+  updateProgress();
+}
+
+// ============ SCROLL SPY ============
+function setupScrollSpy() {
+  const observerOptions = {
+    rootMargin: '-120px 0px -60% 0px',
+    threshold: 0
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        const id = entry.target.id;
+        const navItem = document.querySelector(`.nav-item[data-section-id="${id}"]`);
+        if (navItem) navItem.classList.add('active');
+      }
+    });
+  }, observerOptions);
+  document.querySelectorAll('.section-card').forEach(s => observer.observe(s));
+}
+
+// ============ EXPORT ============
+function exportMarkdown() {
+  const lines = [];
+  const now = new Date();
+  const data = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  lines.push('# Briefing de Projeto · Dr. Issac Penafort');
+  lines.push('');
+  lines.push('**Cliente:** Dr. Issac Penafort');
+  lines.push('**Projeto:** Landing Page de Captação');
+  lines.push('**Data do envio:** ' + data);
+  lines.push('**Selectus · Parceiro de Crescimento Operacional**');
+  lines.push('');
+  lines.push('---');
+  lines.push('');
+
+  SECTIONS.forEach((s, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    lines.push(`## ${num}. ${s.title}`);
+    lines.push('');
+    lines.push(`_${s.kicker}_`);
+    lines.push('');
+    s.questions.forEach(q => {
+      lines.push(`### ${q.id}. ${q.label}`);
+      lines.push('');
+      const value = (answers[q.id] || '').trim();
+      if (value) {
+        lines.push(value);
+      } else {
+        lines.push('_(em branco)_');
+      }
+      lines.push('');
+    });
+    lines.push('---');
+    lines.push('');
+  });
+
+  const total = totalQuestions();
+  const filled = answeredQuestions();
+  lines.push(`**Resumo:** ${filled} de ${total} perguntas respondidas (${Math.round(filled/total*100)}%)`);
+  lines.push('');
+  lines.push('Briefing gerado em ' + data + ' · Selectus');
+
+  const content = lines.join('\n');
+  const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'briefing-dr-issac-penafort.md';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Briefing exportado. Envie o arquivo .md para a Selectus pelo WhatsApp.');
+}
+
+function resetAll() {
+  const filled = answeredQuestions();
+  if (filled > 0) {
+    const ok = confirm('Isso vai apagar todas as ' + filled + ' respostas salvas neste navegador. Tem certeza?');
+    if (!ok) return;
+  }
+  answers = {};
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  renderAll();
+  showToast('Respostas limpas.');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3800);
+}
+
+// ============ INIT ============
+loadState();
+renderAll();
+setupScrollSpy();
+</script>
+
+</body>
+</html>
